@@ -1,17 +1,30 @@
-# Ahmad Ansar Portfolio
+# Ahmad Ansar's Portfolio
 
-Source code for my personal portfolio.
+The source for [ahmadansar.com](https://ahmadansar.com). I'm a cybersecurity
+student at Wentworth, and I built this site to show my lab work and to have
+something real to lock down and talk about.
 
-[View the live site](https://ahmadansar.me)
+It's plain HTML, CSS, and JavaScript. No framework, no build step.
+Cloudflare Pages deploys it straight from `main`.
 
-I am a cybersecurity student at Wentworth Institute of Technology building toward security engineering through Linux, networking, and hands-on lab work. The site includes selected projects, experience, education, and a browser-based password strength estimator.
+## What's on it
 
-The site uses plain HTML, CSS, and JavaScript with no framework or build dependency. Password input is analyzed only in the browser and is not logged, stored, or sent by the site code.
+Projects, experience, education, and a small password strength estimator.
+The estimator runs entirely in your browser. Nothing you type is sent,
+stored, or logged.
 
-## Security and privacy
+## Security choices
 
-- Cloudflare Pages applies the security policy in `_headers`, including a restrictive Content Security Policy, frame protection, referrer controls, and a limited Permissions Policy.
-- The password estimator has no network request, storage, logging, or analytics code.
-- The site uses no external fonts, contact form, advertising script, or third-party tracker.
-- The public résumé excludes my phone number and private address information.
-- Security contact information is available at [`/.well-known/security.txt`](https://ahmadansar.me/.well-known/security.txt).
+- `_headers` sets a Content Security Policy, clickjacking protection, a
+  referrer policy, and a permissions policy.
+- No external fonts, trackers, ads, or contact form. Fewer third parties
+  means fewer things that can go wrong.
+- The résumé on the site is a public version. It has no phone number or
+  home address.
+- Security contact info is in
+  [`/.well-known/security.txt`](https://ahmadansar.com/.well-known/security.txt).
+
+## Run it locally
+
+Open `index.html` in a browser, or run `python3 -m http.server` in the
+repo folder and go to `localhost:8000`.
